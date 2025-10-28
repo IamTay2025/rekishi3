@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>バブリー！熱狂と虚無の証言集</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Bungee+Inline&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background: linear-gradient(135deg, #0d0126 0%, #3a0050 50%, #0d0126 100%); /* 深い紫系のグラデーション */
+            color: #fff;
+            overflow-x: hidden; /* 横スクロール防止 */
+            position: relative;
+        }
+
+        /* 派手な背景パターン */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.05) 75%, rgba(255, 255, 255, 0.05) 100%),
+                linear-gradient(-45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.05) 75%, rgba(255, 255, 255, 0.05) 100%);
+            background-size: 60px 60px;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .bubble-header-container {
+            position: relative;
+            padding: 3rem 1rem;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.4);
+            margin-bottom: 3rem;
+            border-bottom: 5px solid #ff00ff; /* ネオンピンク */
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.8), 0 0 30px rgba(0, 255, 255, 0.8);
+        }
+        .bubble-header {
+            font-family: 'Bungee Inline', cursive;
+            font-size: 4.5rem; /* さらに大きく */
+            background: linear-gradient(90deg, #ff00ff 0%, #00ffff 50%, #ffff00 100%); /* ネオン系のグラデーション */
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(255, 0, 255, 0.9), 0 0 25px rgba(0, 255, 255, 0.9);
+            animation: neon-flicker 1.5s infinite alternate;
+            margin-bottom: 0.5rem;
+        }
+        @keyframes neon-flicker {
+            from { text-shadow: 0 0 10px #ff00ff, 0 0 15px #00ffff; opacity: 0.9; }
+            to { text-shadow: 0 0 8px #ff00ff, 0 0 20px #00ffff; opacity: 1; }
+        }
+        .sub-header-text {
+            font-family: 'Press Start 2P', cursive;
+            color: #00ffff;
+            text-shadow: 0 0 8px rgba(0, 255, 255, 0.7);
+            font-size: 1.25rem;
+        }
+
+        .section-intro-card {
+            background-color: rgba(10, 0, 30, 0.7); /* 半透明の濃い色 */
+            border: 3px solid #ffff00; /* 黄色のネオン枠 */
+            box-shadow: 0 0 15px rgba(255, 255, 0, 0.7);
+        }
+
+        .interview-card {
+            background-color: rgba(20, 0, 40, 0.8); /* 各カードも少し濃い色 */
+            border: 2px solid #ff00ff; /* ネオンピンクの枠 */
+            box-shadow: 0 0 10px rgba(255, 0, 255, 0.6);
+            transition: all 0.3s;
+        }
+        .interview-card:hover {
+            border-color: #00ffff;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+            transform: translateY(-5px) scale(1.02);
+        }
+
+        .card-title {
+            font-family: 'Dancing Script', cursive; /* 筆記体風 */
+            font-size: 2.25rem;
+            color: #ffff00; /* 黄色 */
+            text-shadow: 0 0 8px rgba(255, 255, 0, 0.7);
+            border-bottom: 2px dashed #ff00ff; /* ネオンピンクの点線 */
+            padding-bottom: 0.5rem;
+        }
+        .card-subtitle {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.8rem;
+            color: #00ffff;
+        }
+
+        .era-bubble-text {
+            color: #FFD700; /* ゴールド */
+            font-weight: 700;
+            text-shadow: 0 0 5px #FFD700;
+        }
+        .era-collapse-text {
+            color: #40E0D0; /* シアン */
+            font-weight: 700;
+            text-shadow: 0 0 5px #40E0D0;
+        }
+        .interview-quote {
+            border-left: 4px solid;
+            padding-left: 1rem;
+            font-style: italic;
+            color: #ccc;
+        }
+        .quote-bubble { border-color: #FFD700; }
+        .quote-collapse { border-color: #40E0D0; }
+
+        .footer-card {
+            background-color: rgba(10, 0, 30, 0.7);
+            border: 3px solid #ff00ff;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.8);
+            text-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+        }
+        .footer-card p {
+            font-family: 'Press Start 2P', cursive;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-5xl mx-auto">
+        <!-- ヘッダー --><header class="bubble-header-container">
+            <h1 class="bubble-header">
+                JAPAN BUBBLE
+            </h1>
+            <p class="sub-header-text">1985-1991: 狂乱の時代、そして長い長い夜明け</p>
+        </header>
+
+        <!-- イントロダクション --><section class="card section-intro-card p-8 mb-12">
+            <h2 class="text-4xl font-extrabold mb-5 text-yellow-300 text-shadow-lg border-b-2 border-yellow-400 pb-3">いらっしゃいませ！バブルの入り口へようこそ！</h2>
+            <p class="text-lg leading-relaxed text-gray-200 mt-4">
+                時は1980年代後半！日本は空前の好景気、「バブル景気」の真っ只中でした。金利は超低く、土地や株は買うだけで値上がりする魔法のアイテム！みんなが「明日はもっと豊かに！」と信じて疑わなかった時代です。しかし、この甘い夢は、はかなくも弾け飛び、私たちは「失われた時代」へと突入します。あの熱狂を体験した5人のリアルな声、耳を傾けてみませんか？
+            </p>
+        </section>
+
+        <!-- インタビューセクション --><div class="space-y-12">
+
+            <!-- 1. 不動産デベロッパー --><div class="interview-card p-8">
+                <div class="flex flex-wrap items-center mb-5 border-b-2 border-gray-600 pb-4">
+                    <span class="text-4xl mr-4">🏗️</span>
+                    <h3 class="card-title">神田 陽介</h3>
+                    <p class="ml-4 card-subtitle">不動産デベロッパー 役員 (当時45歳)</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <p class="era-bubble-text mb-3 text-lg">【バブル期：毎日がフェスティバル！】</p>
+                        <p class="interview-quote quote-bubble text-base leading-relaxed">「土地を買ったら翌日には億単位の儲け！銀行が『金使ってくれ』と頭を下げてきたんだ。企画書？関係ねぇ！契約書にサインして、シャンパンで乾杯だ！毎日がとんでもない祭りだったね！」</p>
+                    </div>
+                    <div>
+                        <p class="era-collapse-text mb-3 text-lg">【崩壊後：地獄へのカウントダウン...】</p>
+                        <p class="interview-quote quote-collapse text-base leading-relaxed">「魔法は解けて、残ったのは何百億もの借金。銀行からの電話は『返せ』の一点張り。従業員を泣く泣くクビにして、会社は潰れた。あの頃のキラキラした夢は、今じゃ**悪夢**だ。ハッハッハ...（乾いた笑い）」</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. 証券会社の営業マン --><div class="interview-card p-8">
+                <div class="flex flex-wrap items-center mb-5 border-b-2 border-gray-600 pb-4">
+                    <span class="text-4xl mr-4">📈</span>
+                    <h3 class="card-title">佐藤 健太</h3>
+                    <p class="ml-4 card-subtitle">証券会社 新入社員 (当時23歳)</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <p class="era-bubble-text mb-3 text-lg">【バブル期：イケイケGOGO！】</p>
+                        <p class="interview-quote quote-bubble text-base leading-relaxed">「新入社員の僕でも、億単位の株を動かしてた！『株は絶対上がるから買え！』って、自信満々に言ってたんだからね！毎日、お客様の**祝杯**で胃がアルコールまみれ。ベンツ？普通でしょ！」</p>
+                    </div>
+                    <div>
+                        <p class="era-collapse-text mb-3 text-lg">【崩壊後：奈落の底へ...】</p>
+                        <p class="interview-quote quote-collapse text-base leading-relaxed">「株価は暴落、お客様からは『どうしてくれるんだ！』って毎日怒鳴られる。上司は『土下座して謝ってこい』って。あの頃の夢みたいな日々が、全部**嘘**だったなんて...信じたくなかったね。」</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. 総合商社 OL --><div class="interview-card p-8">
+                <div class="flex flex-wrap items-center mb-5 border-b-2 border-gray-600 pb-4">
+                    <span class="text-4xl mr-4">👠</span>
+                    <h3 class="card-title">山本 恵子</h3>
+                    <p class="ml-4 card-subtitle">総合商社 秘書課 (当時26歳)</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <p class="era-bubble-text mb-3 text-lg">【バブル期：毎日がバースデー！】</p>
+                        <p class="interview-quote quote-bubble text-base leading-relaxed">「終電？なにそれ美味しいの？って感じ（笑）。毎日タクシーに一万円札をヒラヒラさせて乗って、ディスコで朝まで踊って、ブランド物を惜しみなく買ってたわ。それが**普通**だったのよ！」</p>
+                    </div>
+                    <div>
+                        <p class="era-collapse-text mb-3 text-lg">【崩壊後：夢から覚めて、現実...】</p>
+                        <p class="interview-quote quote-collapse text-base leading-relaxed">「気づいたら景気は冷え込み、タクシーも捕まらないし、お給料も上がらない。合コンは割り勘に逆戻り。あの**キラキラした時代**は、もう二度と来ないって分かってるけど、忘れられないわね。」</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. 町工場の社長 --><div class="interview-card p-8">
+                <div class="flex flex-wrap items-center mb-5 border-b-2 border-gray-600 pb-4">
+                    <span class="text-4xl mr-4">🔩</span>
+                    <h3 class="card-title">山田 吾郎</h3>
+                    <p class="ml-4 card-subtitle">精密金属加工 町工場社長 (当時52歳)</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <p class="era-bubble-text mb-3 text-lg">【バブル期：フワフワした日常】</p>
+                        <p class="interview-quote quote-bubble text-base leading-relaxed">「本業で汗水たらしても、土地で儲ける奴が羨ましかった。銀行の担当者が『社長、土地を担保に株をやりませんか？』なんて平気で言ってくる。真面目に働くのが**馬鹿らしくなるような雰囲気**だったな。」</p>
+                    </div>
+                    <div>
+                        <p class="era-collapse-text mb-3 text-lg">【崩壊後：汗が涙に変わる...】</p>
+                        <p class="interview-quote quote-collapse text-base leading-relaxed">「結局、株で大損こいた。バブルが弾けて、今度は得意先から『単価を下げろ』と。真面目にモノを作るのが一番だと、血の涙を流しながら痛感したよ。あの**浮かれた時代**は、もう御免だね。」</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. 銀行の融資担当者 --><div class="interview-card p-8">
+                <div class="flex flex-wrap items-center mb-5 border-b-2 border-gray-600 pb-4">
+                    <span class="text-4xl mr-4">🏦</span>
+                    <h3 class="card-title">吉田 悟</h3>
+                    <p class="ml-4 card-subtitle">都市銀行 融資担当 (当時42歳)</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <p class="era-bubble-text mb-3 text-lg">【バブル期：イージーマネー！】</p>
+                        <p class="interview-quote quote-bubble text-base leading-relaxed">「審査？形式的なもんだよ。『土地の担保価値は天井知らず！どんどん貸せ！』が上からの命令。バブルが弾けるなんて、SFの世界の話だと本気で思ってた。みんなが**夢を見ていた**んだ。」</p>
+                    </div>
+                    <div>
+                        <p class="era-collapse-text mb-3 text-lg">【崩壊後：冷徹な現実...】</p>
+                        <p class="interview-quote quote-collapse text-base leading-relaxed">「不良債権の山、山、山！毎日回収に走り回って、顧客には頭を下げまくり。あの時、勇気を出して『この融資は危険です』と言えなかったこと、一生後悔してる。**夢のツケ**はあまりにも大きかった。」</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- まとめ --><section class="mt-16 text-center p-8 footer-card rounded-xl">
+            <p class="text-3xl font-bold text-yellow-300 mb-5 text-shadow-lg">
+                バブルは崩壊したが、教訓は…？
+            </p>
+            <p class="text-lg text-gray-200 leading-relaxed font-normal">
+                熱狂と虚無を日本社会に深く刻んだバブル景気。その経験は、私たちに**「地に足の着いた経済」**の重要性を教え、過剰な投機への警鐘を鳴らしました。しかし、デフレという新たな現実と、**「失われた時代」**は、今なお日本の経済と人々の心に影響を与え続けています。
+            </p>
+            <p class="text-xl text-pink-300 mt-6 font-bold">
+                あの夢のような時代を、あなたはどう受け止めますか？
+            </p>
+        </section>
+
+    </div>
+</body>
+</html>
+
